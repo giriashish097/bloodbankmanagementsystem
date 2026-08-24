@@ -1,0 +1,101 @@
+===============================================================================
+FIX PARSER ERROR - "Could not load type"
+===============================================================================
+
+ERROR: Parser Error Message: Could not load type 'bloodbankmanagementsystem.Reception.RegisterPatient'
+
+This error occurs because Visual Studio hasn't compiled the new .cs files yet.
+
+===============================================================================
+SOLUTION: Rebuild the Project
+===============================================================================
+
+METHOD 1: Quick Rebuild (RECOMMENDED)
+--------------------------------------
+1. In Visual Studio, go to: Build → Rebuild Solution
+2. Wait for build to complete (check Output window)
+3. Press F5 to run
+4. Done! ✓
+
+
+METHOD 2: Clean and Rebuild
+----------------------------
+1. Build → Clean Solution
+2. Wait for completion
+3. Build → Rebuild Solution
+4. Press F5 to run
+
+
+METHOD 3: Restart Visual Studio
+--------------------------------
+If rebuild doesn't work:
+1. Close Visual Studio completely
+2. Reopen the solution
+3. Build → Rebuild Solution
+4. Press F5 to run
+
+
+===============================================================================
+WHY THIS HAPPENS
+===============================================================================
+
+The .aspx file references the code-behind class:
+  Inherits="bloodbankmanagementsystem.Reception.RegisterPatient"
+
+But the .cs file hasn't been compiled into a DLL yet.
+
+When you rebuild, Visual Studio compiles all .cs files and the error goes away.
+
+===============================================================================
+VERIFY FILES EXIST
+===============================================================================
+
+Make sure these files exist:
+✓ Reception\RegisterPatient.aspx
+✓ Reception\RegisterPatient.aspx.cs
+✓ Reception\RegisterPatient.aspx.designer.cs
+
+✓ Reception\RegisterDonor.aspx
+✓ Reception\RegisterDonor.aspx.cs
+✓ Reception\RegisterDonor.aspx.designer.cs
+
+✓ App_Code\PatientManager.cs
+✓ App_Code\DonorManager.cs
+✓ App_Code\BarcodeHelper.cs
+
+===============================================================================
+AFTER REBUILD
+===============================================================================
+
+Once rebuild completes successfully:
+
+1. Login as: reception1 / Pass@123
+2. Click "Register Patient" - Should work! ✓
+3. Click "Register Donor" - Should work! ✓
+
+===============================================================================
+IF PROBLEM PERSISTS
+===============================================================================
+
+If rebuild doesn't fix it:
+
+1. Check for compilation errors in Error List window
+2. Make sure all files are saved
+3. Delete bin and obj folders:
+   - Close Visual Studio
+   - Delete: bin folder
+   - Delete: obj folder
+   - Reopen Visual Studio
+   - Rebuild Solution
+
+===============================================================================
+QUICK CHECKLIST
+===============================================================================
+
+□ Save all files (Ctrl+Shift+S)
+□ Build → Rebuild Solution
+□ Check Output window for "Build succeeded"
+□ Press F5 to run
+□ Test login and navigation
+
+===============================================================================

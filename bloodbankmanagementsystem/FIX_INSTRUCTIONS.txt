@@ -1,0 +1,96 @@
+===============================================================================
+IMPORTANT: FIX PARSER ERROR - FOLLOW THESE STEPS
+===============================================================================
+
+The parser error occurs because Visual Studio hasn't loaded the new files yet.
+
+SOLUTION - FOLLOW THESE STEPS:
+-------------------------------
+
+1. CLOSE Visual Studio completely if it's open
+
+2. REOPEN the solution:
+   - Open Visual Studio
+   - File > Open > Project/Solution
+   - Navigate to: bloodbankmanagementsystem.sln
+   - Click Open
+
+3. REBUILD the solution:
+   - In Visual Studio menu: Build > Rebuild Solution
+   - Or press: Ctrl+Shift+B
+   - Wait for build to complete
+
+4. RUN the application:
+   - Press F5 or click the green Play button
+   - Login page should now load correctly
+
+===============================================================================
+
+IF THE ABOVE DOESN'T WORK, TRY THIS:
+------------------------------------
+
+1. In Visual Studio Solution Explorer, right-click on the project
+2. Select "Unload Project"
+3. Right-click again and select "Reload Project"
+4. Build > Rebuild Solution
+5. Press F5 to run
+
+===============================================================================
+
+ALTERNATIVE: Add Files Manually
+--------------------------------
+
+If automatic loading doesn't work, manually add the files:
+
+1. In Solution Explorer, right-click on project
+2. Add > Existing Item
+3. Navigate to and select these files:
+   - Login.aspx
+   - Login.aspx.cs
+   - Login.aspx.designer.cs
+   - Dashboard.aspx
+   - Dashboard.aspx.cs
+   - Dashboard.aspx.designer.cs
+
+4. Create folders and add dashboard files:
+   - Right-click project > Add > New Folder > "Admin"
+   - Add: AdminDashboard.aspx (and .cs, .designer.cs)
+   - Repeat for Doctor, Nurse, LabTech, Reception folders
+
+5. Add App_Code files:
+   - Right-click App_Code folder
+   - Add > Existing Item
+   - Add: DBHelper.cs and UserManager.cs
+
+6. Build > Rebuild Solution
+
+===============================================================================
+
+VERIFY FILES ARE INCLUDED:
+--------------------------
+
+In Solution Explorer, you should see:
+✓ Login.aspx
+✓ Dashboard.aspx
+✓ Admin/AdminDashboard.aspx
+✓ Doctor/DoctorDashboard.aspx
+✓ Nurse/NurseDashboard.aspx
+✓ LabTech/LabTechDashboard.aspx
+✓ Reception/ReceptionDashboard.aspx
+✓ App_Code/DBHelper.cs
+✓ App_Code/UserManager.cs
+
+===============================================================================
+
+AFTER SUCCESSFUL BUILD:
+-----------------------
+
+1. Make sure MySQL is running
+2. Execute Database/Schema.sql in MySQL
+3. Run the application (F5)
+4. Login page will appear
+5. Use credentials:
+   Username: admin
+   Password: Pass@123
+
+===============================================================================

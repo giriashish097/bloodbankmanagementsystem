@@ -1,0 +1,134 @@
+===============================================================================
+INSTALL REQUIRED PACKAGES - QRCoder & ZXing.Net
+===============================================================================
+
+ERROR: QRCoder and ZXing.Net packages are not installed yet!
+
+===============================================================================
+SOLUTION: Install via Visual Studio NuGet Package Manager
+===============================================================================
+
+METHOD 1: Using Package Manager Console (RECOMMENDED)
+------------------------------------------------------
+1. Open Visual Studio
+2. Go to: Tools → NuGet Package Manager → Package Manager Console
+3. Run these commands ONE BY ONE:
+
+   Install-Package QRCoder -Version 1.4.3
+   Install-Package ZXing.Net -Version 0.16.9
+
+4. Wait for installation to complete
+5. Rebuild solution: Build → Rebuild Solution
+6. Press F5 to run
+
+
+METHOD 2: Using NuGet Package Manager UI
+-----------------------------------------
+1. In Solution Explorer, right-click on the project
+2. Select "Manage NuGet Packages"
+3. Click on "Browse" tab
+4. Search for "QRCoder"
+5. Click Install (version 1.4.3)
+6. Search for "ZXing.Net"
+7. Click Install (version 0.16.9)
+8. Close the NuGet window
+9. Rebuild solution: Build → Rebuild Solution
+10. Press F5 to run
+
+
+METHOD 3: Restore Packages Automatically
+-----------------------------------------
+1. In Solution Explorer, right-click on the SOLUTION (top level)
+2. Select "Restore NuGet Packages"
+3. Wait for restoration to complete
+4. Rebuild solution: Build → Rebuild Solution
+5. Press F5 to run
+
+
+===============================================================================
+VERIFY INSTALLATION
+===============================================================================
+
+After installation, check:
+
+1. Solution Explorer → References
+   You should see:
+   - QRCoder (version 1.4.3)
+   - ZXing.Net (version 0.16.9)
+
+2. packages folder in solution directory should contain:
+   - QRCoder.1.4.3
+   - ZXing.Net.0.16.9
+
+
+===============================================================================
+TROUBLESHOOTING
+===============================================================================
+
+Problem: Package installation fails
+Solution: 
+- Close Visual Studio
+- Delete the "packages" folder in solution directory
+- Reopen Visual Studio
+- Right-click solution → Restore NuGet Packages
+- Rebuild solution
+
+
+Problem: Still getting QRCoder error after installation
+Solution:
+- Build → Clean Solution
+- Delete bin and obj folders
+- Build → Rebuild Solution
+
+
+Problem: NuGet Package Manager not available
+Solution:
+- Check if NuGet Package Manager is enabled:
+  Tools → Options → NuGet Package Manager
+  Ensure "Allow NuGet to download missing packages" is checked
+
+
+===============================================================================
+ALTERNATIVE: Manual DLL Installation (If NuGet Fails)
+===============================================================================
+
+If NuGet installation fails, you can manually download DLLs:
+
+1. Download QRCoder from: https://www.nuget.org/packages/QRCoder/1.4.3
+2. Download ZXing.Net from: https://www.nuget.org/packages/ZXing.Net/0.16.9
+3. Extract the .nupkg files (rename to .zip)
+4. Copy DLLs to project bin folder
+5. Add references in project
+
+
+===============================================================================
+REQUIRED PACKAGES SUMMARY
+===============================================================================
+
+Package Name         Version    Purpose
+----------------     -------    ----------------------------------
+QRCoder              1.4.3      Generate QR codes for patients
+ZXing.Net            0.16.9     Generate and scan barcodes
+MySql.Data           8.0.33     MySQL database connectivity
+
+
+===============================================================================
+AFTER SUCCESSFUL INSTALLATION
+===============================================================================
+
+1. Rebuild the solution
+2. Run the application (F5)
+3. Login as: reception1 / Pass@123
+4. Go to: Register Patient
+5. Fill the form and submit
+6. QR Code should be generated successfully! ✓
+
+
+===============================================================================
+QUICK COMMANDS (Copy-Paste into Package Manager Console)
+===============================================================================
+
+Install-Package QRCoder -Version 1.4.3
+Install-Package ZXing.Net -Version 0.16.9
+
+===============================================================================

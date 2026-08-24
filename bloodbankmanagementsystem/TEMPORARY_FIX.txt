@@ -1,0 +1,76 @@
+===============================================================================
+TEMPORARY FIX - Comment Out Barcode Features Until Packages Are Installed
+===============================================================================
+
+If you want to run the application NOW without installing packages:
+
+Follow these steps to temporarily disable barcode/QR features:
+
+===============================================================================
+STEP 1: Comment Out BarcodeHelper.cs
+===============================================================================
+
+Open: App_Code\BarcodeHelper.cs
+
+Comment out the entire file content by adding /* at the beginning and */ at the end:
+
+/*
+using System;
+using System.Drawing;
+... entire file content ...
+}
+*/
+
+
+===============================================================================
+STEP 2: Comment Out PatientManager.cs Barcode Parts
+===============================================================================
+
+Open: App_Code\PatientManager.cs
+
+Find this section (around line 22-25):
+                // Generate QR Code with patient information
+                string qrData = $"PATIENT|{patientCode}|{fullName}|{phone}|{dob:yyyy-MM-dd}";
+                string qrCode = BarcodeHelper.GenerateQRCode(qrData);
+
+Replace with:
+                // Generate QR Code with patient information
+                string qrData = $"PATIENT|{patientCode}|{fullName}|{phone}|{dob:yyyy-MM-dd}";
+                string qrCode = ""; // Temporarily disabled until packages installed
+
+
+===============================================================================
+STEP 3: Rebuild and Run
+===============================================================================
+
+1. Save all files
+2. Build → Rebuild Solution
+3. Run (F5)
+
+Note: Patient registration will work but QR codes won't be generated.
+
+
+===============================================================================
+STEP 4: Install Packages Later
+===============================================================================
+
+When ready, install the packages using Visual Studio:
+
+Tools → NuGet Package Manager → Package Manager Console
+
+Run:
+  Install-Package QRCoder -Version 1.4.3
+  Install-Package ZXing.Net -Version 0.16.9
+
+Then UNDO the changes above (remove comments) and rebuild.
+
+
+===============================================================================
+RECOMMENDED: Install Packages Now!
+===============================================================================
+
+It's better to install the packages properly now rather than using this temporary fix.
+
+See INSTALL_PACKAGES.txt for installation instructions.
+
+===============================================================================

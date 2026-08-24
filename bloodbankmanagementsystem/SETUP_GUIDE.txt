@@ -1,0 +1,165 @@
+===============================================================================
+BLOOD BANK MANAGEMENT SYSTEM - QUICK SETUP GUIDE
+===============================================================================
+
+STEP 1: DATABASE SETUP
+----------------------
+1. Ensure MySQL is installed and running on your system
+2. Open MySQL Command Line Client or MySQL Workbench
+3. Execute the database schema:
+   - Navigate to: Database/Schema.sql
+   - Run the entire script to create BloodBankDB database
+   
+   OR use command line:
+   mysql -u root -p < Database/Schema.sql
+
+4. Verify database creation:
+   mysql> USE BloodBankDB;
+   mysql> SHOW TABLES;
+   
+   You should see 8 tables created.
+
+
+STEP 2: INSTALL MYSQL CONNECTOR
+--------------------------------
+1. Open NuGet Package Manager Console in Visual Studio
+2. Run: Install-Package MySql.Data -Version 8.0.33
+
+OR
+
+1. Right-click on project > Manage NuGet Packages
+2. Search for "MySql.Data"
+3. Install version 8.0.33 or higher
+
+
+STEP 3: UPDATE CONNECTION STRING (if needed)
+--------------------------------------------
+1. Open Web.config
+2. Find <connectionStrings> section
+3. Update password if your MySQL root password is different:
+   
+   <add name="BloodBankConnection" 
+        connectionString="Server=localhost;Database=BloodBankDB;Uid=root;Pwd=YOUR_PASSWORD;CharSet=utf8;" 
+        providerName="MySql.Data.MySqlClient" />
+
+
+STEP 4: BUILD AND RUN
+---------------------
+1. Open solution in Visual Studio 2019 or later
+2. Build the solution: Build > Build Solution (or Ctrl+Shift+B)
+3. Run the application: Debug > Start Debugging (or F5)
+4. Your default browser will open with the login page
+
+
+STEP 5: LOGIN
+-------------
+Use these default credentials to test different roles:
+
+┌─────────────────┬───────────┬───────────┐
+│ Role            │ Username  │ Password  │
+├─────────────────┼───────────┼───────────┤
+│ Admin           │ admin     │ Pass@123  │
+│ Doctor          │ doctor1   │ Pass@123  │
+│ Nurse           │ nurse1    │ Pass@123  │
+│ Lab Technician  │ labtech1  │ Pass@123  │
+│ Receptionist    │ reception1│ Pass@123  │
+└─────────────────┴───────────┴───────────┘
+
+
+TROUBLESHOOTING
+---------------
+
+Problem: Cannot connect to database
+Solution: 
+- Check MySQL service is running (services.msc on Windows)
+- Verify connection string credentials
+- Ensure BloodBankDB database exists
+
+Problem: Build errors related to MySql.Data
+Solution:
+- Install MySql.Data NuGet package
+- Clean solution and rebuild
+
+Problem: Login page shows but cannot login
+Solution:
+- Verify database schema was executed successfully
+- Check if Users table has data
+- Run: SELECT * FROM Users;
+
+Problem: 404 error on Login page
+Solution:
+- Verify Login.aspx exists in root folder
+- Check IIS Express is running
+- Rebuild the solution
+
+
+SYSTEM REQUIREMENTS
+-------------------
+- Visual Studio 2019 or later
+- .NET Framework 4.7.2
+- MySQL Server 5.7 or higher
+- Windows 7/10/11 or Windows Server
+- IIS Express (included with Visual Studio)
+
+
+PROJECT FEATURES
+----------------
+✓ Role-based authentication and authorization
+✓ 5 different user roles with specific dashboards
+✓ Blood inventory management
+✓ Donor registration and management
+✓ Blood donation tracking
+✓ Blood request management
+✓ Comprehensive audit logging
+✓ Real-time statistics and reporting
+✓ Modern responsive UI with Bootstrap 5
+
+
+FOLDER STRUCTURE
+----------------
+/Admin          - Admin role pages
+/Doctor         - Doctor role pages
+/Nurse          - Nurse role pages
+/LabTech        - Lab Technician pages
+/Reception      - Receptionist pages
+/App_Code       - Core business logic classes
+/Database       - SQL schema and scripts
+/Content        - CSS files and stylesheets
+/Scripts        - JavaScript files
+
+Login.aspx      - Main login page
+Dashboard.aspx  - General dashboard redirect
+Web.config      - Application configuration
+
+
+NEXT STEPS AFTER SETUP
+-----------------------
+1. Login as Admin to explore full system features
+2. Create additional users if needed
+3. Register donors through Receptionist role
+4. Test blood donation workflow
+5. Test blood request workflow
+6. Review audit logs in Admin dashboard
+
+
+SECURITY NOTES
+--------------
+- Change default passwords in production
+- Use strong passwords for MySQL root user
+- Enable SSL for production deployment
+- Regularly backup database
+- Review audit logs for suspicious activity
+
+
+SUPPORT
+-------
+For technical support or issues:
+- Check README.md for detailed documentation
+- Review database schema in Schema.sql
+- Verify all prerequisites are met
+
+
+===============================================================================
+Version: 1.0
+Last Updated: 2026
+===============================================================================
